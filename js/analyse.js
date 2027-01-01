@@ -97,6 +97,7 @@ export function analyse(run, { fastKm = 0, hrEasy = [120, 140] } = {}) {
   }
   const hrs = run.records.map((r) => r.hr).filter(Boolean);
   return {
+    elapsed: Math.round(run.records.at(-1).t-run.records[0].t), quality: {altCoverage:run.records.filter(r=>Number.isFinite(r.alt)).length/run.records.length},
     start: run.start, sport: run.sport, dist: Math.round(dist), time: Math.round(time), pace: time / dist * 1000,
     hrAvg: run.totals.hrAvg ?? (all.hr && Math.round(all.hr)),
     hrMax: run.totals.hrMax ?? (hrs.length ? hrs.reduce((a, b) => Math.max(a, b)) : null),

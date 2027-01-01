@@ -105,7 +105,7 @@ export function applyProposal(state, p, accepted, today) {
   const next = clone(state);
   next.undo = { plan: clone(state.plan), settings: clone(state.settings), decisions: clone(state.decisions) };
   next.decisions.push({ id: p.id, kind: p.kind, title: p.title, reason: p.reason, accepted, date: today, ...(p.runDate && { runDate: p.runDate }) });
-  if (p.kind === 'missed') for (const s of next.plan) if (p.missed.includes(s.id)) s.status = 'skipped';
+  if (accepted && p.kind === 'missed') for (const s of next.plan) if (p.missed.includes(s.id)) s.status = 'skipped';
   if (!accepted) return next;
   for (const c of p.changes ?? []) {
     const s = next.plan.find((x) => x.id === c.id);
