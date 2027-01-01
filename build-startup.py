@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 root=Path(__file__).parent
-version='2.0.1'
+version='2.1.0'
 order=['plan','parse','analyse','rules','coach','report','store','version','app']
 parts=["(function(){'use strict';\n"
        "if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i<0?this.length+i:i];},configurable:true,writable:true});\n"
@@ -10,7 +10,7 @@ parts=["(function(){'use strict';\n"
        "if(!window.structuredClone)window.structuredClone=function(obj){return JSON.parse(JSON.stringify(obj));};\n"
        "const modules=Object.create(null);\n"]
 for name in order:
-    s=(root/'js'/f'{name}.js').read_text()
+    s=(root/('app-ui-2.1.0.js' if name=='app' else 'js/'+name+'.js')).read_text()
     if name=='version': s=f"export const APP_VERSION = '{version}';\n"
     exports=re.findall(r'^export (?:const|function) (\w+)',s,re.M)
     def imp(m):
