@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14454f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laufcoach">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Laufcoach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view" tabindex="-1">
+<section id="startup" class="pane"><h1>Laufcoach</h1>
+<p id="startup-message" role="status">Die App wird gestartet …</p>
+<div id="startup-actions" hidden><div class="row"><button id="startup-retry">Erneut öffnen</button><button id="startup-backup">Laufdaten sichern</button></div></div>
+<p><a href="start.html">Alternativer Start</a></p>
+<noscript><p>JavaScript ist deaktiviert. Bitte für diese Seite aktivieren.</p></noscript>
+</section></main>
+<nav id="tabs" aria-label="Bereiche"></nav>
+<input id="file" type="file" hidden>
+<input id="restore" type="file" hidden>
+<div id="toast" role="status"></div>
+<script src="start-check-2.0.1.js"></script>
+<script src="laufcoach-2.0.1.js"></script>
+</body>
+</html>

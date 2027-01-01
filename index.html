@@ -16,11 +16,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="view" tabindex="-1"></main>
+<main id="view" tabindex="-1">
+<section id="startup" class="pane"><h1>Laufcoach</h1>
+<p id="startup-message" role="status">Die App wird gestartet …</p>
+<div id="startup-actions" hidden><div class="row"><button id="startup-retry">Erneut öffnen</button><button id="startup-backup">Laufdaten sichern</button></div></div>
+<p><a href="start.html">Alternativer Start</a></p>
+<noscript><p>JavaScript ist deaktiviert. Bitte für diese Seite aktivieren.</p></noscript>
+</section></main>
 <nav id="tabs" aria-label="Bereiche"></nav>
 <input id="file" type="file" hidden>
 <input id="restore" type="file" hidden>
 <div id="toast" role="status"></div>
-<script type="module" src="js/app.js"></script>
+<script src="start-check-2.0.1.js"></script>
+<script src="laufcoach-2.0.1.js"></script>
 </body>
 </html>
